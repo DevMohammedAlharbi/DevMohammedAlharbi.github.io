@@ -2,7 +2,7 @@
   "name": "Mohammed Alharbi · Data Engineer",
   "short_name": "MohammedDE",
   "description": "A portfolio you can play: projects as games, certificates as trophies.",
-  "start_url": "./?home",
+  "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
