@@ -4478,7 +4478,7 @@ const loseMeme=g=>meme("head","",{repeat:1,txt:LOSE[g][lang==="ar"?1:0]});
 { const gov=$("#gov"); if(gov) new MutationObserver(()=>{ if(gov.hidden) return; const v=parseInt((gov.querySelector(".bigp")||{}).textContent,10); if(!isNaN(v)&&v<80) setTimeout(()=>loseMeme("guard"),700); }).observe(gov,{attributes:true,attributeFilter:["hidden"]}); }
 
 /* ---------- 7. timed moments: friend request (3 min) + LinkedIn post (20 min) ---------- */
-const POST_URL=""; /* paste the LinkedIn post link here */
+const POST_URL="https://lnkd.in/p/eZs7E3dr";
 const postURL=()=>POST_URL||(LINKS.linkedin.replace(/\/$/,"")+"/recent-activity/all/");
 let ACTIVE=0;
 const playing=()=>(typeof AR!=="undefined"&&AR.run)||(typeof gRunning==="function"&&gRunning())||stack.includes("game")||stack.includes("arcade");
