@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add("pre")</script>
+<link rel="preload" as="font" type="font/woff2" href="assets/font_7089f03a.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/font_b6d5de40.woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mohammed Alharbi | Data Engineer</title>
 <meta name="description" content="Mohammed Alharbi, Data Engineer in Saudi Arabia. A portfolio you can play: projects as games, certificates as trophies.">
@@ -18,13 +20,13 @@
 <meta name="apple-mobile-web-app-title" content="MohammedDE">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://devmohammedalharbi.github.io/">
-<meta property="og:image" content="https://devmohammedalharbi.github.io/og-image.jpg?v=14">
+<meta property="og:image" content="https://devmohammedalharbi.github.io/og-image.jpg?v=15">
 <meta property="og:image:alt" content="Mohammed Alharbi, Data Engineer. A CV you can play.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mohammed Alharbi | Data Engineer">
 <meta name="twitter:description" content="A CV you can play. سيرة ذاتية تلعبها.">
-<meta name="twitter:image" content="https://devmohammedalharbi.github.io/og-image.jpg?v=14">
+<meta name="twitter:image" content="https://devmohammedalharbi.github.io/og-image.jpg?v=15">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='29' fill='none' stroke='%23fff' stroke-width='4'/><circle cx='32' cy='32' r='22' fill='%23E94560'/><text x='32' y='40' font-family='Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23fff'>MD</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1693,6 +1695,11 @@ body.ovon #ccBtn,body.ovon #hdown,body.ovon .hdown{display:none!important}
 .offer.cvoff{max-width:820px;margin:6px auto 16px;justify-content:center;text-align:center}
 .offer.cvoff small{text-align:center}
 @media (max-width:640px){.offer.hero{flex-direction:column;align-items:flex-start;gap:5px;border-radius:14px;padding:9px 12px!important;margin:10px 0 14px}.offer.hero .offd{border:0;padding:0}}
+
+/* v16: no language/font flash on the start screen */
+html.pre #boot .press,html.pre #boot .bsub,html.pre #boot .blang{visibility:hidden}
+/* notification button: a plain tap opens it now, so the hold ring and hint are not needed */
+.note2 .nact .hring,.note2 .nact em{display:none!important}
 
 </style>
 </head>
@@ -4034,7 +4041,7 @@ Object.assign(T.en,{
  "am.status":"Online status", "am.prof":"Profile", "am.troph":"Trophies", "am.switch":"Switch user", "am.out":"Log out",
  "st.on":"Online", "st.busy":"Busy", "st.off":"Appear offline", "st.busyS":"Notifications are paused while you're busy.",
  "nc.t":"Notifications", "nc.none":"No notifications yet.", "nc.clear":"Clear all", "nc.now":"Just now", "nc.min":"{n} min ago", "nc.h":"{n} h ago",
- "hold":"Hold", "holdK":"Hold to open",
+ "hold":"Hold", "holdK":"Tap to open",
  "fr.t":"Online friends", "fr.s":"{n} online · reach Mohammed",
  "s2.t":"Settings", "s2.guide":"User's guide and tips", "s2.acc":"Accessibility", "s2.net":"Network", "s2.users":"Users and accounts", "s2.sys":"System", "s2.store":"Storage", "s2.snd":"Sound", "s2.scr":"Screen and language",
  "s2.connected":"Connected", "s2.textL":"Larger text", "s2.motion":"Reduce motion", "s2.sndOn":"Sound effects", "s2.lang":"Language", "s2.ver":"System software", "s2.upd":"System software is up to date.", "s2.check":"Check for update", "s2.checking":"Checking…", "s2.build":"Build", "s2.owner":"Console owner", "s2.switch":"Switch user", "s2.tour":"Show the tips again", "s2.guideS":"A short tour of every corner of the console.", "s2.restart":"Restart the console", "s2.netS":"Every way to reach Mohammed. All of them are connected.",
@@ -4052,7 +4059,7 @@ Object.assign(T.ar,{
  "am.status":"حالة الاتصال", "am.prof":"ملف التعريف", "am.troph":"الجوائز", "am.switch":"تبديل المستخدم", "am.out":"تسجيل الخروج",
  "st.on":"متصل", "st.busy":"مشغول", "st.off":"الظهور غير متصل", "st.busyS":"الإشعارات متوقفة وأنت مشغول.",
  "nc.t":"الإشعارات", "nc.none":"ما فيه إشعارات للحين.", "nc.clear":"مسح الكل", "nc.now":"الحين", "nc.min":"قبل {n} د", "nc.h":"قبل {n} س",
- "hold":"اضغط مطولًا", "holdK":"اضغط مطولًا",
+ "hold":"اضغط مطولًا", "holdK":"اضغط للفتح",
  "fr.t":"الأصدقاء المتصلون", "fr.s":"{n} متصلين · تواصل مع محمد",
  "s2.t":"الإعدادات", "s2.guide":"الدليل والنصائح", "s2.acc":"إمكانية الوصول", "s2.net":"الشبكة", "s2.users":"المستخدمون والحسابات", "s2.sys":"النظام", "s2.store":"تخزين", "s2.snd":"الصوت", "s2.scr":"الشاشة واللغة",
  "s2.connected":"متصل", "s2.textL":"خط أكبر", "s2.motion":"تقليل الحركة", "s2.sndOn":"المؤثرات الصوتية", "s2.lang":"اللغة", "s2.ver":"برنامج النظام", "s2.upd":"برنامج النظام محدّث.", "s2.check":"تحقق من التحديثات", "s2.checking":"جاري التحقق…", "s2.build":"الإصدار", "s2.owner":"مالك الجهاز", "s2.switch":"تبديل المستخدم", "s2.tour":"اعرض التلميحات مرة ثانية", "s2.guideS":"جولة قصيرة على كل زاوية في الكونسول.", "s2.restart":"أعد تشغيل الكونسول", "s2.netS":"كل طرق التواصل مع محمد، وكلها متصلة.",
@@ -4110,7 +4117,7 @@ pumpNotes=function(){
   const hstart=()=>{ if(hs) return; hs=performance.now(); clearTimeout(tm); n.classList.add("holding"); (function f(now){ if(!hs) return; const k=Math.min(1,(now-hs)/700); hp&&hp.setAttribute("stroke-dasharray",`${(k*100).toFixed(1)} 100`); if(k>=1){ hs=0; snd("ok"); rumble(.3,.5,80); go(); return; } hraf=requestAnimationFrame(f); })(hs); };
   const hstop=()=>{ if(!hs) return; hs=0; cancelAnimationFrame(hraf); n.classList.remove("holding"); hp&&hp.setAttribute("stroke-dasharray","0 100"); tm=setTimeout(kill,2500); };
   if(action){ const b=n.querySelector(".nact");
-    if(hold){ b.addEventListener("pointerdown",e=>{ e.preventDefault(); hstart(); }); ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,hstop)); b.addEventListener("keydown",e=>{ if(e.key===" "){ e.preventDefault(); hstart(); } }); b.addEventListener("keyup",e=>{ if(e.key===" ") hstop(); });
+    if(hold){ b.addEventListener("pointerdown",e=>{ e.preventDefault(); hstart(); }); b.addEventListener("pointerup",()=>{ if(hs){ hs=0; cancelAnimationFrame(hraf); snd("ok"); go(); } }); ["pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,hstop)); /* a normal tap opens too */ b.addEventListener("keydown",e=>{ if(e.key===" "){ e.preventDefault(); hstart(); } }); b.addEventListener("keyup",e=>{ if(e.key===" "&&hs){ hs=0; cancelAnimationFrame(hraf); go(); } }); b.addEventListener("click",e=>{ if(e.detail===0) go(); });
     }
     else b.onclick=go; }
   tm=setTimeout(kill,hold?Math.max(d,9000):d);
@@ -4715,11 +4722,17 @@ function warm(u){ if(!u||warmed.has(u)) return Promise.resolve(); warmed.add(u);
       (im.decode?im.decode():new Promise((res,rej)=>{im.onload=res;im.onerror=rej;})).then(fin,fin); setTimeout(fin,1500); }
     return r; }; }
 
+/* v16: notifications wait while the first-visit tips are on screen (the tips layer covered them, so "Show me" could not be pressed) */
+{ const _pn16=pumpNotes; pumpNotes=function(...a){ if(document.querySelector("#tour.on")){ setTimeout(pumpNotes,700); return; } return _pn16.apply(this,a); }; }
+
 /* ===== boot ===== */
 fxSize();
 let L0=ss("ps_lang",null); if(!L0) L0=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().startsWith("ar")?"ar":"en";
 const qp=new URLSearchParams(location.search); if(qp.get("lang")==="ar"||location.hash==="#ar") L0="ar"; if(qp.get("lang")==="en") L0="en";
 root.classList.toggle("retro",retro); applyLang(L0); expUpd(false);
+/* show the start screen text only once the language is set and its font is ready (no English flash, no small fallback font) */
+{ const rdy=()=>root.classList.remove("pre"); const fl=f=>document.fonts&&document.fonts.load?document.fonts.load(f).catch(()=>{}):Promise.resolve();
+  Promise.race([Promise.all(L0==="ar"?[fl('400 20px "Thmanyah Sans"'),fl('700 20px "Thmanyah Sans"')]:[fl('400 20px Sora'),fl('500 20px Manrope')]),new Promise(r=>setTimeout(r,1300))]).then(rdy); setTimeout(rdy,1800); }
 document.body.dataset.s="boot";
 if(qp.has("home")){ goHome(); }   // the boot screen always shows (?home skips it, used for previews only)
 
