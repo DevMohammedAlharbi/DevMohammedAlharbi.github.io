@@ -4311,7 +4311,7 @@ Object.assign(T.en,{
  "sh2.t":"Share", "sh2.s":"Pick an app. It opens straight away with the link ready.", "sh2.x":"X", "sh2.wa":"WhatsApp", "sh2.li":"LinkedIn", "sh2.tg":"Telegram", "sh2.mail":"Email", "sh2.copy":"Copy link", "sh2.more":"More",
  "sh2.msg":"A CV you can actually play 🎮 Mohammed Alharbi, Data Engineer:",
  "sh2.de":"Are you a data engineer?", "sh2.des":"Send me to your HR team. The message is ready, just pick how.",
- "sh2.hrmsg":"Hi! I came across Mohammed Alharbi, a junior data engineer in Saudi Arabia. He has 4 end-to-end projects on Azure, Databricks, Snowflake and dbt, and his portfolio is a CV you can play. Could be a good fit for our team:",
+ "sh2.hrmsg":"Hi! I came across Mohammed Alharbi, a junior data engineer in Saudi Arabia. He has 4 end-to-end projects on Azure, Databricks, Snowflake and dbt, and his portfolio is a CV you can play. Could be a good fit for our team:","sh2.ph":"His number is +966 55 655 1564, and I think he is worth an interview.",
  "sh2.hrsub":"Data Engineer candidate: Mohammed Alharbi", "sh2.hrmail":"Email it to HR", "sh2.hrwa":"Send on WhatsApp", "sh2.hrcopy":"Copy message", "sh2.copied":"Copied ✓",
  "sh2.extra":"Also share", "sh2.hrbtn":"Share me with HR",
  "ats.t":"ATS-ready", "ats.p":"For HR: my PDF CV is plain text in one column, so screening systems read every line. Need another format? Download the Word version for job portals, or copy the text straight into an application form.",
@@ -4325,7 +4325,7 @@ Object.assign(T.ar,{
  "sh2.t":"مشاركة", "sh2.s":"اختر التطبيق، ويفتح لك مباشرة والرابط جاهز.", "sh2.x":"إكس", "sh2.wa":"واتساب", "sh2.li":"لينكدإن", "sh2.tg":"تيليجرام", "sh2.mail":"الإيميل", "sh2.copy":"انسخ الرابط", "sh2.more":"المزيد",
  "sh2.msg":"سيرة ذاتية تقدر تلعبها 🎮 محمد الحربي، مهندس بيانات:",
  "sh2.de":"أنت مهندس بيانات؟", "sh2.des":"شاركني مع الـ HR عندكم. الرسالة جاهزة، بس اختر الطريقة.",
- "sh2.hrmsg":"السلام عليكم، مرّ علي محمد الحربي، مهندس بيانات في السعودية. عنده 4 مشاريع متكاملة على Azure وDatabricks وSnowflake وdbt، وملفه سيرة ذاتية تقدر تلعبها. أشوفه مناسب لفريقنا:",
+ "sh2.hrmsg":"السلام عليكم، مرّ علي محمد الحربي، مهندس بيانات في السعودية. عنده 4 مشاريع متكاملة على Azure وDatabricks وSnowflake وdbt، وملفه سيرة ذاتية تقدر تلعبها. أشوفه مناسب لفريقنا:","sh2.ph":"وهذا رقم جواله \u20660556551564\u2069 ، وأعتقد إنه يستاهل مقابلة.",
  "sh2.hrsub":"مرشح لوظيفة مهندس بيانات: محمد الحربي", "sh2.hrmail":"أرسلها للـ HR بالإيميل", "sh2.hrwa":"أرسلها بالواتساب", "sh2.hrcopy":"انسخ الرسالة", "sh2.copied":"تم النسخ ✓",
  "sh2.extra":"شارك بعد", "sh2.hrbtn":"شاركني مع الـ HR",
  "ats.t":"جاهزة لأنظمة الفرز (ATS)", "ats.p":"للـ HR: السيرة بصيغة الـ PDF نصية وبعمود واحد، فأنظمة الفرز تقرأ كل سطر فيها. تحتاج صيغة ثانية؟ حمّل نسخة الـ Word لمواقع التوظيف، أو انسخ النص مباشرة في نموذج التقديم.",
@@ -4390,13 +4390,13 @@ async function copyTxt(s){ try{ await navigator.clipboard.writeText(s); return t
 function shareLinks(){ const url=LINKS.site, msg=t("sh2.msg"), u=encodeURIComponent(url), m=encodeURIComponent(msg);
   return [["x",IX,"sh2.x",`https://twitter.com/intent/tweet?text=${m}&url=${u}`],["wa",I.wa,"sh2.wa",`https://wa.me/?text=${encodeURIComponent(msg+" "+url)}`],["li",I.li,"sh2.li",`https://www.linkedin.com/sharing/share-offsite/?url=${u}`],["tg",ITG,"sh2.tg",`https://t.me/share/url?url=${u}&text=${m}`],["mail",I.mail,"sh2.mail",`mailto:?subject=${encodeURIComponent(t("title"))}&body=${encodeURIComponent(msg+"\n"+url)}`]]; }
 function openShare2(focusHR){
-  const url=LINKS.site, hr=t("sh2.hrmsg")+"\n"+url; track("share");
+  const url=LINKS.site, hr=t("sh2.hrmsg")+"\n"+url+"\n\n"+t("sh2.ph"); track("share");
   const o=$("#shareBox");
   o.innerHTML=`<div class="qcard sh2" role="dialog" aria-modal="true"><button class="qx" data-close aria-label="Close">×</button>
    <h2>${I.share}${t("sh2.t")}</h2><p class="sh2s">${t("sh2.s")}</p>
    <div class="sh2apps ${navigator.share?"n7":""}">${shareLinks().map(([k,ico,l,h])=>`<a class="sh2a" href="${h}" ${k==="mail"?"":'target="_blank" rel="noopener"'} data-sh="${k}"><span>${ico}</span><b>${t(l)}</b></a>`).join("")}<button class="sh2a" data-sh="copy"><span>${ILINK}</span><b>${t("sh2.copy")}</b></button>${navigator.share?`<button class="sh2a" data-sh="nat"><span>${IMORE}</span><b>${t("sh2.more")}</b></button>`:""}</div>
    <p class="fnote" id="sh2Note"></p>
-   <div class="sh2hr" id="sh2hr"><h3>${I.brief}${t("sh2.de")}</h3><p>${t("sh2.des")}</p><div class="sh2msg" dir="auto">${esc(t("sh2.hrmsg"))}<br><span dir="ltr">${esc(url)}</span></div>
+   <div class="sh2hr" id="sh2hr"><h3>${I.brief}${t("sh2.de")}</h3><p>${t("sh2.des")}</p><div class="sh2msg" dir="auto">${esc(t("sh2.hrmsg"))}<br><span dir="ltr">${esc(url)}</span><br><br>${esc(t("sh2.ph"))}</div>
     <div class="sbtns"><a class="sbtn p" href="mailto:?subject=${encodeURIComponent(t("sh2.hrsub"))}&body=${encodeURIComponent(hr)}" data-sh="hrmail">${I.mail}${t("sh2.hrmail")}</a><a class="sbtn" href="https://wa.me/?text=${encodeURIComponent(hr)}" target="_blank" rel="noopener" data-sh="hrwa">${I.wa}${t("sh2.hrwa")}</a><button class="sbtn" data-sh="hrcopy">${I.doc}${t("sh2.hrcopy")}</button></div></div>
    <div class="sh2x"><small>${t("sh2.extra")}</small><button data-sh="card">${I.card}${t("cc.card")}</button>${isDesk()?`<button data-sh="qr">${I.qr}${t("cc.qr")}</button>`:""}</div></div>`;
   if(!stack.includes("shareBox")) openOv("shareBox");
@@ -4687,6 +4687,33 @@ document.addEventListener("pointerdown",e=>{ PAN=Math.max(-.85,Math.min(.85,e.cl
 /* offer badge: two more spots — the CV hero on home and the top of the CV reader */
 { const _rh15=renderHero; renderHero=function(it,...a){ const r=_rh15(it,...a); if(it&&it.k==="cv"&&offOn()){ const acts=$("#hero .acts"); if(acts&&!$("#hero .offer")) acts.insertAdjacentHTML("beforebegin",offHTML(true,"hero")); } return r; }; }
 { const _ocv15=openCVR; openCVR=function(...a){ const r=_ocv15(...a); const pp=$("#cvr .cvpaper"); if(pp&&!$("#cvr .offer")&&offOn()) pp.insertAdjacentHTML("beforebegin",offHTML(false,"cvoff")); return r; }; }
+
+/* --- warm-up: after the first screen is shown, quietly load and decode every picture in the background,
+   in the order a visitor meets them (project/game art first, then QR/icons/memes, screenshots last),
+   so switching projects, opening the QR or the player card never waits for an image --- */
+const WARM=[]; const warmed=new Set();
+function warm(u){ if(!u||warmed.has(u)) return Promise.resolve(); warmed.add(u); const im=new Image(); im.decoding="async"; im.src=u; WARM.push(im); return (im.decode?im.decode():new Promise(r=>{im.onload=im.onerror=r;})).catch(()=>{}); }
+(function(){
+  const html=document.documentElement.innerHTML+" "+JSON.stringify(typeof PIMG!=="undefined"?PIMG:{})+" "+JSON.stringify(typeof SHOTS!=="undefined"?SHOTS:{})+" "+(typeof MEME!=="undefined"?JSON.stringify(MEME):"");
+  const all=[...new Set((html.match(/assets\/[A-Za-z0-9_.-]+\.(?:webp|png|jpe?g|svg)/g)||[]))];
+  const rank=u=>/assets\/art_(?!t_|p_)/.test(u)?0:/assets\/art_t_/.test(u)?1:/assets\/art_p_/.test(u)?2:/assets\/qr_/.test(u)?3:/assets\/icon_/.test(u)?4:/assets\/meme_/.test(u)?5:6;
+  all.sort((a,b)=>rank(a)-rank(b));
+  const c=navigator.connection||{}; const lite=c.saveData||/2g/.test(c.effectiveType||"");
+  const list=lite?all.filter(u=>rank(u)<=1):all;
+  const go=async()=>{ for(let i=0;i<list.length;i+=3){ await Promise.all(list.slice(i,i+3).map(warm)); } };
+  const start=()=>setTimeout(()=>("requestIdleCallback" in window?requestIdleCallback(go,{timeout:1500}):go()),500);
+  document.readyState==="complete"?start():addEventListener("load",start,{once:true});
+})();
+/* the neighbours of the selected tile jump the queue */
+{ const _sel16=select; select=function(i,...a){ const r=_sel16(i,...a); try{ [i+1,i-1,i+2,i-2].forEach(j=>{ const it=ITEMS[j]; const k=it&&(ART_KEY[it.scene]||it.scene); if(k&&PIMG[k]) warm(PIMG[k]); }); }catch(e){} return r; }; }
+/* never fade to an empty background: if the new art is not ready yet, keep the old one until it is (max 1.5 s) */
+{ let want=null; const _ss16=setScene; setScene=function(name,...a){
+    want=name; const prev=Object.entries(SCN_CACHE).find(([k,d])=>d.classList.contains("on")&&k!==name);
+    const r=_ss16(name,...a); const d=SCN_CACHE[name], im=d&&d.querySelector("img");
+    if(prev&&im&&!im.complete){ prev[1].classList.add("on"); d.classList.remove("on");
+      let done=false; const fin=()=>{ if(done) return; done=true; if(want===name){ prev[1].classList.remove("on"); d.classList.add("on"); } };
+      (im.decode?im.decode():new Promise((res,rej)=>{im.onload=res;im.onerror=rej;})).then(fin,fin); setTimeout(fin,1500); }
+    return r; }; }
 
 /* ===== boot ===== */
 fxSize();
